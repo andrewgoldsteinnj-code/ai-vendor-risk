@@ -46,3 +46,12 @@ def test_readme_names_reviewer_and_limits():
     text = (ROOT / "README.md").read_text()
     assert "Built with Claude Code, reviewed by Andrew Goldstein" in text
     assert "## Known limits" in text
+
+
+def test_one_pager_ids_exist():
+    ids = {r["id"] for r in ROWS}
+    text = (ROOT / "docs" / "one-page.md").read_text()
+    cited = set(re.findall(r"\b([DMSTLGX]\d)\b", text))
+    assert cited and cited <= ids, cited - ids
+    stops = {r["id"] for r in ROWS if r["hard_stop"] == "yes"}
+    assert stops <= cited

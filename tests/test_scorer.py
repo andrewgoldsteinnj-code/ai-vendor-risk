@@ -88,9 +88,22 @@ def test_cli_returns_2_on_bad_input(tmp_path):
     assert out.returncode == 2 and "error:" in out.stderr
 
 
-def test_example_report_is_current():
+EXAMPLES = [
+    ("scout", "Scout agent platform (fictional, tabletop scenario 1)"),
+    ("clearpath", "Clearpath Notes (fictional meeting summarizer)"),
+]
+
+
+@pytest.mark.parametrize("name,vendor", EXAMPLES)
+def test_example_reports_are_current(name, vendor):
     out = subprocess.run([sys.executable, str(ROOT / "vendor_risk.py"), str(QUESTIONS),
-                          str(ROOT / "examples" / "scout-answers.csv"),
-                          "--vendor", "Scout agent platform (fictional, tabletop scenario 1)"],
+                          str(ROOT / "examples" / f"{name}-answers.csv"), "--vendor", vendor],
                          capture_output=True, text=True, check=True)
-    assert out.stdout == (ROOT / "examples" / "scout-report.md").read_text()
+    assert out.stdout == (ROOT / "examples" / f"{name}-report.md").read_text()
+
+
+def test_examples_show_the_range():
+    scout = vr.score(qs(), vr.load_answers(str(ROOT / "examples" / "scout-answers.csv"), qs()))
+    clear = vr.score(qs(), vr.load_answers(str(ROOT / "examples" / "clearpath-answers.csv"), qs()))
+    assert scout.tier == "High" and scout.hard_stops
+    assert clear.tier == "Medium" and not clear.hard_stops
