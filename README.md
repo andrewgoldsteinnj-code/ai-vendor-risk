@@ -7,13 +7,15 @@ Built with Claude Code, reviewed by Andrew Goldstein.
 ## Why this exists
 Most vendor security questionnaires were written for SaaS that stores data. AI vendors add new questions: is our data used for training, which models sit underneath, can the AI act on its own, and will we have logs when it does something wrong. The incident in [ai-incident-tabletop](https://github.com/andrewgoldsteinnj-code/ai-incident-tabletop) scenario 1 ends with a vendor who kept 7 days of logs and never recorded tool calls. This is the questionnaire that would have caught that before purchase.
 
-## What's in v0.1
+## What's in the repo
 | Path | What it is |
 |---|---|
 | [questionnaire/questions.csv](questionnaire/questions.csv) | 34 questions in 7 areas, with evidence to request, weight (1 to 3), hard stop flag and framework mapping |
 | [vendor_risk.py](vendor_risk.py) | Scorer. Standard library only. Writes a Markdown report. |
 | [examples/scout-answers.csv](examples/scout-answers.csv) | Answers for "Scout", the fictional agent platform from the tabletop |
 | [examples/scout-report.md](examples/scout-report.md) | The report the scorer produced for Scout |
+| [examples/clearpath-answers.csv](examples/clearpath-answers.csv) and [report](examples/clearpath-report.md) | A fictional meeting summarizer with no agent actions. Scores Medium with no hard stops, to show the range. |
+| [docs/one-page.md](docs/one-page.md) | The ten questions a business owner should ask a vendor before requesting an AI tool |
 | [docs/scoring.md](docs/scoring.md) | How the score, tiers and hard stops work |
 
 ## Run it

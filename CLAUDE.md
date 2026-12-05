@@ -14,5 +14,5 @@ Read DECISIONS.md before starting work. Log finished work in PROGRESS.md.
 ## Workflow
 - Work on a feature branch and open a draft PR. Never push to main.
 - Tests must pass before finishing (a Stop hook runs `pytest -q`).
-- After changing questions or the scorer, regenerate `examples/scout-report.md`; a test checks it matches.
+- After changing questions or the scorer, regenerate the example reports in `examples/`; a test checks they match.
 - Dev tools: `pip install -r requirements-dev.txt`.
