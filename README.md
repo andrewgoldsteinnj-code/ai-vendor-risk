@@ -33,17 +33,8 @@ A video with a synthetic voice and closed captions, plus a click-through of the 
 - **ISO/IEC 42001:2023 Annex A.** Mapped to control areas (A.2 to A.10), not single controls, because the standard is paywalled and control numbers weren't checked against it.
 - **Federal Reserve SR 26-2 (April 17, 2026).** It replaced SR 11-7 and says generative and agentic AI are not in its scope. So this questionnaire does not claim SR 26-2 compliance. It borrows SR 26-2's model risk principles (effective challenge, conceptual soundness, outcomes analysis, ongoing monitoring) as a lens, and the `sr_26_2_principle` column says which one each question tests.
 
-## Check locally before you push
-
-GitHub Actions can be unavailable, so run the checks on your own machine first. `scripts/check.sh` runs the tests, a gitleaks history scan, OSV-Scanner and Semgrep with the same pins and blocking rules as the shared pipeline ([appsec-pipeline](https://github.com/andrewgoldsteinnj-code/appsec-pipeline)), and prints a PASS or FAIL line per stage. Paste that summary into the PR description.
-
-```
-pip install -r requirements-dev.txt
-scripts/check.sh                 # all stages
-scripts/check.sh --install-hook  # run it on every git push (skip once with git push --no-verify)
-```
-
-It needs bash, git, curl, python3 and Docker (Semgrep runs in its pinned image). A missing Docker is a FAIL, and `--skip sast` is shown as SKIPPED. Settings are in `.appsec-check.env`. The CI workflow is unchanged. The script is a copy from appsec-pipeline and can fall behind its pins.
+## Checks
+`scripts/check.sh` runs the tests, a gitleaks scan of the git history, OSV-Scanner and Semgrep, and prints PASS or FAIL for each. It needs bash, git, curl, python3 and Docker (for Semgrep). `scripts/check.sh --install-hook` runs it before every push.
 
 ## Known limits
 - Weights, tier cut points and hard stops are one practitioner's judgment and have not been calibrated against real vendor reviews.
