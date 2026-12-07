@@ -5,7 +5,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = [p for p in ROOT.rglob("*.md") if ".git" not in p.parts and ".pytest_cache" not in p.parts]
 ROWS = list(csv.DictReader(open(ROOT / "questionnaire" / "questions.csv", encoding="utf-8")))
-RMF = re.compile(r"^(GOVERN|MAP|MEASURE|MANAGE) \d+(\.\d+)?$")
+RMF = re.compile(r"^(GOVERN|MAP|MEASURE|MANAGE) \d+\.\d+(; (GOVERN|MAP|MEASURE|MANAGE) \d+\.\d+)*$")
 ISO = re.compile(r"^A\.([2-9]|10)(, A\.([2-9]|10))*$")
 PRINCIPLES = {"Governance", "Effective challenge", "Conceptual soundness", "Outcomes analysis", "Ongoing monitoring"}
 
@@ -55,3 +55,11 @@ def test_one_pager_ids_exist():
     assert cited and cited <= ids, cited - ids
     stops = {r["id"] for r in ROWS if r["hard_stop"] == "yes"}
     assert stops <= cited
+
+
+def test_every_nist_subcategory_is_in_the_checked_list():
+    import csv as _csv
+    checked = {r["subcategory"] for r in _csv.DictReader(open(ROOT / "questionnaire" / "nist_ai_rmf_checked.csv", encoding="utf-8"))}
+    used = {s.strip() for r in ROWS for s in r["nist_ai_rmf"].split(";")}
+    assert used <= checked, sorted(used - checked)
+    assert checked <= used, f"checked but unused: {sorted(checked - used)}"

@@ -16,3 +16,8 @@
 
 ## 2026-12-07: local check
 - Added `scripts/check.sh` (copied from appsec-pipeline PR #3) and `.appsec-check.env`: tests, gitleaks, OSV-Scanner and Semgrep run on the developer machine with the same pins and gates as CI. CI is unchanged. Ran it here: all stages PASS (Semgrep through a sandbox-only docker wrapper for the egress proxy CA, not in the repo).
+
+## 2026-12-07: NIST subcategories and vendor sheet (D6)
+- NIST AI RMF mapping moved from category to subcategory level. 21 subcategories read in NIST AI 100-1 and quoted in `questionnaire/nist_ai_rmf_checked.csv`; a test ties the questions to that file.
+- `scripts/export_vendor_sheet.py` writes `examples/vendor-sheet.csv`. A test checks it matches the generator, hides the scoring and scores the same as the answers file when filled in.
+- Example reports regenerated for the new NIST column.
