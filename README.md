@@ -11,6 +11,7 @@ Most vendor security questionnaires were written for SaaS that stores data. AI v
 | Path | What it is |
 |---|---|
 | [questionnaire/questions.csv](questionnaire/questions.csv) | 34 questions in 7 areas, with evidence to request, weight (1 to 3), hard stop flag and framework mapping |
+| [examples/vendor-sheet.csv](examples/vendor-sheet.csv) | Vendor-facing answer sheet made by `scripts/export_vendor_sheet.py`: question and evidence to attach, no weights, hard stops or framework IDs. The filled sheet works as the scorer's answers file. |
 | [vendor_risk.py](vendor_risk.py) | Scorer. Standard library only. Writes a Markdown report. |
 | [examples/scout-answers.csv](examples/scout-answers.csv) | Answers for "Scout", the fictional agent platform from the tabletop |
 | [examples/scout-report.md](examples/scout-report.md) | The report the scorer produced for Scout |
@@ -25,7 +26,7 @@ python vendor_risk.py questionnaire/questions.csv examples/scout-answers.csv --v
 Answers are `yes`, `partial`, `no`, `unknown` or `na`. A missing answer counts as `unknown`, which scores like `no`.
 
 ## Frameworks
-- **NIST AI RMF 1.0.** GOVERN 6.1 and 6.2 were checked against their published text. Other mappings are at category level (GOVERN 1, GOVERN 6, MAP 3, MAP 4, MEASURE 2, MANAGE 3, MANAGE 4).
+- **NIST AI RMF 1.0.** Every question maps to one or two subcategories. On 2026-12-07 each of the 21 subcategories used was read in the text of NIST AI 100-1 (January 2023) and is quoted in [questionnaire/nist_ai_rmf_checked.csv](questionnaire/nist_ai_rmf_checked.csv). That the subcategory exists and says what the file says is checked; which one best fits a question is judgment.
 - **ISO/IEC 42001:2023 Annex A.** Mapped to control areas (A.2 to A.10), not single controls, because the standard is paywalled and control numbers weren't checked against it.
 - **Federal Reserve SR 26-2 (April 17, 2026).** It replaced SR 11-7 and says generative and agentic AI are not in its scope. So this questionnaire does not claim SR 26-2 compliance. It borrows SR 26-2's model risk principles (effective challenge, conceptual soundness, outcomes analysis, ongoing monitoring) as a lens, and the `sr_26_2_principle` column says which one each question tests.
 
