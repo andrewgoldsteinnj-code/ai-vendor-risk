@@ -25,6 +25,9 @@ python vendor_risk.py questionnaire/questions.csv examples/scout-answers.csv --v
 ```
 Answers are `yes`, `partial`, `no`, `unknown` or `na`. A missing answer counts as `unknown`, which scores like `no`.
 
+## Recorded demo
+A video with a synthetic voice and closed captions, plus a click-through of the same steps, as plain static files made from a real local run: [demo/README.md](demo/README.md).
+
 ## Frameworks
 - **NIST AI RMF 1.0.** Every question maps to one or two subcategories. On 2026-12-07 each of the 21 subcategories used was read in the text of NIST AI 100-1 (January 2023) and is quoted in [questionnaire/nist_ai_rmf_checked.csv](questionnaire/nist_ai_rmf_checked.csv). That the subcategory exists and says what the file says is checked; which one best fits a question is judgment.
 - **ISO/IEC 42001:2023 Annex A.** Mapped to control areas (A.2 to A.10), not single controls, because the standard is paywalled and control numbers weren't checked against it.

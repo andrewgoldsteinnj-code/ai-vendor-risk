@@ -21,3 +21,6 @@
 - NIST AI RMF mapping moved from category to subcategory level. 21 subcategories read in NIST AI 100-1 and quoted in `questionnaire/nist_ai_rmf_checked.csv`; a test ties the questions to that file.
 - `scripts/export_vendor_sheet.py` writes `examples/vendor-sheet.csv`. A test checks it matches the generator, hides the scoring and scores the same as the answers file when filled in.
 - Example reports regenerated for the new NIST column.
+
+## 2026-12-07: recorded demo (D7)
+- Added `demo/`: a video of about 2 minutes 1 second (synthetic voice, closed captions, a second copy with captions burned in) and a click-through page. It shows three hard-stop questions, Scout's answers, Scout's report (High, 60.1%), risk by area, and ClearPath rating Medium with no hard stops. 32 tests passed during the recording run. The questionnaire and scorer did not change.
