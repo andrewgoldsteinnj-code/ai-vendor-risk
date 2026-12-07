@@ -13,3 +13,6 @@
 ## 2026-12-06: shared AppSec pipeline (D5)
 - CI's gitleaks job replaced by one call to appsec-pipeline at 48f21b9, which adds OSV-Scanner, Semgrep and an SBOM. A hygiene test checks the pinned call.
 - Dry run of the pipeline on this branch with the real pinned tools (local stand-in for the runner): gitleaks no leaks, OSV no findings, Semgrep 0 findings. Not yet run on GitHub: Actions is blocked by an account billing message.
+
+## 2026-12-07: local check
+- Added `scripts/check.sh` (copied from appsec-pipeline PR #3) and `.appsec-check.env`: tests, gitleaks, OSV-Scanner and Semgrep run on the developer machine with the same pins and gates as CI. CI is unchanged. Ran it here: all stages PASS (Semgrep through a sandbox-only docker wrapper for the egress proxy CA, not in the repo).
