@@ -24,3 +24,6 @@ The AI Governance Workbench keeps a copy of the questionnaire; its copy needs re
 
 ## D8: Freddie Mac 1302.8 mapping, marked unverified (2026-12-15)
 Added `docs/freddie-mac-1302-8-mapping.md`. The left column comes from news and law firm summaries of Guide Bulletin 2025-16, not from the Guide, because the hosts with the text were not reachable from the build environment. The page says so at the top, labels fit as direct, partial or gap, and makes no claim that any question is required. No question, weight or score changed, so the example reports are unchanged. It needs a pass against the Guide text before anyone relies on it.
+
+## D8 update (2026-12-16): mapping checked against the section text
+The owner approved reading guide.freddiemac.com through their own browser. Section 1302.8 and two FAQs were read in full or in part, and the mapping's left column was rewritten from the section's wording (paraphrased, not copied). Bulletin 2025-16 was read only as a contents list, so the page still says so. The vendor angle comes from the FAQ about third-party risk management, not from the section. Fit ratings are still my judgment. No question, weight or score changed.

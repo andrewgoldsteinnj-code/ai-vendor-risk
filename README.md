@@ -17,7 +17,7 @@ Most vendor security questionnaires were written for SaaS that stores data. AI v
 | [examples/scout-report.md](examples/scout-report.md) | The report the scorer produced for Scout |
 | [examples/clearpath-answers.csv](examples/clearpath-answers.csv) and [report](examples/clearpath-report.md) | A fictional meeting summarizer with no agent actions. Scores Medium with no hard stops, to show the range. |
 | [docs/one-page.md](docs/one-page.md) | The ten questions a business owner should ask a vendor before requesting an AI tool |
-| [docs/freddie-mac-1302-8-mapping.md](docs/freddie-mac-1302-8-mapping.md) | Draft mapping of the questions to what summaries say about Freddie Mac Guide Section 1302.8 and Bulletin 2025-16. Not verified against the Guide. |
+| [docs/freddie-mac-1302-8-mapping.md](docs/freddie-mac-1302-8-mapping.md) | Mapping of the questions to Freddie Mac Guide Section 1302.8, checked against the section text on 2026-12-16. Bulletin 2025-16 only partly read. |
 | [docs/scoring.md](docs/scoring.md) | How the score, tiers and hard stops work |
 
 ## Run it
@@ -41,5 +41,5 @@ A video with a synthetic voice and closed captions, plus a click-through of the 
 - Weights, tier cut points and hard stops are one practitioner's judgment and have not been calibrated against real vendor reviews.
 - A vendor's "yes" is a claim. The evidence column says what to ask for; this tool does not check evidence.
 - Not legal advice. Contract and AI-law questions need counsel.
-- The Freddie Mac mapping is built from secondary summaries and has not been checked against the Guide or the bulletin. It maps vendor questions only; it does not cover a seller or servicer's own AI program, and indemnification is a gap.
+- The Freddie Mac mapping was checked against the text of Section 1302.8 and two FAQs on 2026-12-16, not against the full text of Bulletin 2025-16. The fit of each question is my judgment. It maps vendor questions only; it does not cover a seller or servicer's own AI program, and indemnification is a gap.
 - Framework mappings were checked on 2026-12-05 to the level stated above.
