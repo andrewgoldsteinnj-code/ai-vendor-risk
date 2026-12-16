@@ -27,3 +27,9 @@
 
 ## 2026-12-07: ready to publish
 - README tidied for a public audience (shorter checks section, stale deploy notes removed). Full history scanned with gitleaks before making the repo public: no leaks.
+
+## 2026-12-15: Freddie Mac mapping (D8)
+- Added `docs/freddie-mac-1302-8-mapping.md`, unverified, from secondary summaries. Questions, scorer and examples unchanged.
+
+## 2026-12-16: Freddie Mac mapping checked against Section 1302.8
+- Rewrote `docs/freddie-mac-1302-8-mapping.md` from the section text and two FAQs; bulletin only partly read. Test updated. Questions, scorer and examples unchanged.

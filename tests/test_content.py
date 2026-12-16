@@ -63,3 +63,12 @@ def test_every_nist_subcategory_is_in_the_checked_list():
     used = {s.strip() for r in ROWS for s in r["nist_ai_rmf"].split(";")}
     assert used <= checked, sorted(used - checked)
     assert checked <= used, f"checked but unused: {sorted(checked - used)}"
+
+
+def test_freddie_mapping_states_what_was_checked_and_uses_real_question_ids():
+    text = (ROOT / "docs" / "freddie-mac-1302-8-mapping.md").read_text(encoding="utf-8")
+    assert "Bulletin 2025-16 only partly read" in text
+    assert "not legal advice" in text
+    ids = {r["id"] for r in ROWS}
+    used = set(re.findall(r"\b[DMSTLGX]\d\b", text))
+    assert used and used <= ids, used - ids
