@@ -33,3 +33,6 @@
 
 ## 2026-12-16: Freddie Mac mapping checked against Section 1302.8
 - Rewrote `docs/freddie-mac-1302-8-mapping.md` from the section text and two FAQs; bulletin only partly read. Test updated. Questions, scorer and examples unchanged.
+
+## 2026-12-29: wording in D3
+- `DECISIONS.md` D3 said the scoring rules are simple enough to explain "in an interview". It now says "to explain and to change in one place". No question, weight, score, example or test changed. The Freddie Mac mapping is a citation of a public rule and stays as it is.

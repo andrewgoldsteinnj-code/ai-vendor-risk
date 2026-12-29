@@ -7,7 +7,7 @@ The portfolio-ideas README says each picked idea gets its own repo, and vendor r
 SR 26-2 (April 17, 2026) replaced SR 11-7 and SR 21-8 and states that generative and agentic AI are out of its scope. The questionnaire borrows its principles and says so plainly.
 
 ## D3: scoring rules (Dec 5)
-yes 0, partial 1, no 2, unknown 2, na excluded; weights 1 to 3; tiers at 20% and 40%; any hard stop not fully met forces High. Simple enough to explain in an interview and to change in one place (`TIERS` and `POINTS` in vendor_risk.py). Not calibrated yet.
+yes 0, partial 1, no 2, unknown 2, na excluded; weights 1 to 3; tiers at 20% and 40%; any hard stop not fully met forces High. Simple enough to explain and to change in one place (`TIERS` and `POINTS` in vendor_risk.py). Not calibrated yet.
 
 ## D4: framework mapping depth (Dec 5)
 NIST AI RMF: mapped to subcategories, each checked on 2026-12-07 against the text of NIST AI 100-1 (see D6). ISO/IEC 42001: mapped to Annex A areas only, since the standard is paywalled. Deeper mapping is in NEXT.md.
